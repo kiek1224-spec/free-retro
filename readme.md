@@ -67,25 +67,13 @@ All the extra cores (mupen64plus_next, pcsx_rearmed, genesis_plus_gx, smsplus) w
 
 **Cloud Integration**
 
-ROM files are loaded from local storage (drag & drop or file picker). Save data (state/SRM) can additionally be synced to:
+On [Free Retro](https://kiek1224-spec.github.io/free-retro/), select **Google Drive 연결** and authorize file access. Connect one provider at a time. Disconnect Dropbox before switching to Drive.
 
-* Dropbox
-
-Google Drive and Naver MYBOX are not integrated — there is no public third-party file API for Naver MYBOX, and Google Drive support would need its own OAuth setup. As a workaround, syncing ROMs through either service's desktop app (which mirrors files to a local folder) works today with no extra code, since Free Retro already loads from local files.
-
-**Save System**
-
-The save system is the most unique part of Free Retro.
-
-It was implemented by modifying EmulatorJS components and custom HTML integration.
-
-**Local Save + Cloud Upload**
-
-Free Retro performs both:
-
-* Local save backup
-
-* Dropbox cloud upload
+* Choose a local ROM or pick one with **Drive에서 롬 열기**. Selected ROMs are read only. Free Retro never uploads ROMs.
+* F1 and Save State create snapshots. Esc backs up supported state and SRAM data before exiting. Wait for completion before closing the tab.
+* Open the same ROM (matching content and system) with the same account to load the latest state and SRAM. Each snapshot is a separate file in My Drive / Free Retro. Older copies use storage until you remove them.
+* The Google token lives in memory. Reconnect after reload, exit or expiry. Failed uploads fall back to local downloads. Check browser permissions for multiple downloads.
+* Disconnect revokes the Google grant and leaves your save files intact. See [Drive setup and tests](DRIVE.md).
 
 **Save Types**
 
@@ -107,7 +95,7 @@ Free Retro performs both:
 
 * Create save state
 
-* Download save file
+* Save to the connected cloud or download locally
 
 **ESC**
 
@@ -117,7 +105,7 @@ Free Retro performs both:
 
 * SRM backup
 
-* Upload save data to Dropbox![ref1](Aspose.Words.a895ccb6-698b-4373-a34a-be21cf075d77.003.png)
+* Upload save data to Google Drive or Dropbox![ref1](Aspose.Words.a895ccb6-698b-4373-a34a-be21cf075d77.003.png)
 
 **Dropbox Permissions**
 
